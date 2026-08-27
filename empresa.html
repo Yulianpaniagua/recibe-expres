@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Recibe Expres - Empresa</title>
+  <title>Recibe Expres - Cliente</title>
 
   <style>
     * {
@@ -16,17 +16,17 @@
 
     body {
       min-height: 100vh;
-      background: #f0fdf4;
+      background: #eff6ff;
       padding: 25px;
     }
 
     .contenedor {
-      max-width: 900px;
+      max-width: 850px;
       margin: auto;
     }
 
     .encabezado {
-      background: #16a34a;
+      background: #2563eb;
       color: white;
       padding: 25px;
       border-radius: 15px;
@@ -38,86 +38,109 @@
       padding: 25px;
       border-radius: 15px;
       margin-bottom: 20px;
-      box-shadow: 0 5px 15px rgba(0,0,0,.10);
+      box-shadow: 0 5px 15px rgba(0,0,0,.1);
     }
 
     h1, h2 {
       margin-bottom: 10px;
     }
 
-    .dato {
+    input, select, textarea {
+      width: 100%;
       padding: 12px;
       margin: 8px 0;
-      background: #f8fafc;
+      border: 1px solid #ccc;
       border-radius: 8px;
-      border-left: 4px solid #16a34a;
     }
 
-    .estado {
-      text-align: center;
-      padding: 15px;
-      margin: 20px 0;
-      border-radius: 10px;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 20px;
-      font-weight: bold;
+    textarea {
+      min-height: 100px;
+      resize: vertical;
     }
 
     button {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       margin-top: 10px;
       border: none;
       border-radius: 8px;
+      background: #2563eb;
       color: white;
       font-size: 16px;
       cursor: pointer;
     }
 
-    .recibir {
-      background: #2563eb;
-    }
-
-    .preparar {
-      background: #f59e0b;
-    }
-
-    .camino {
-      background: #7c3aed;
-    }
-
-    .entregado {
-      background: #16a34a;
-    }
-
-    .completado {
-      background: #059669;
-    }
-
     button:hover {
-      opacity: .9;
-    }
-
-    .sin-pedido {
-      text-align: center;
-      padding: 30px;
-      color: #64748b;
+      background: #1d4ed8;
     }
 
     .salir {
       background: #dc2626;
     }
 
-    .historial {
-      background: #f8fafc;
-      padding: 15px;
-      border-radius: 10px;
-      margin-top: 15px;
+    .salir:hover {
+      background: #b91c1c;
     }
 
-    .historial p {
-      margin: 8px 0;
+    #mensaje {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .pedido {
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 20px;
+      background: #f8fafc;
+    }
+
+    .dato {
+      padding: 10px;
+      margin: 7px 0;
+      background: white;
+      border-radius: 8px;
+    }
+
+    .estado {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #fef3c7;
+      color: #92400e;
+      text-align: center;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .pasos {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .paso {
+      padding: 13px;
+      border-radius: 8px;
+      background: #e5e7eb;
+      color: #6b7280;
+      font-weight: bold;
+    }
+
+    .paso.activo {
+      background: #2563eb;
+      color: white;
+    }
+
+    .paso.completado {
+      background: #16a34a;
+      color: white;
+    }
+
+    .sin-pedido {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
     }
   </style>
 </head>
@@ -127,62 +150,85 @@
 <div class="contenedor">
 
   <div class="encabezado">
-    <h1>🏢 Área de la Empresa</h1>
-    <p>Panel de control de Recibe Expres</p>
+    <h1>👤 Área del Cliente</h1>
+    <p>Bienvenido a Recibe Expres</p>
   </div>
+
+
+  <!-- REALIZAR PEDIDO -->
 
   <div class="tarjeta">
 
-    <h2>📦 Pedido del cliente</h2>
+    <h2>📦 Realizar un pedido</h2>
 
-    <div id="pedidoContainer">
+    <input
+      type="text"
+      id="nombre"
+      placeholder="Nombre completo">
+
+    <input
+      type="text"
+      id="direccion"
+      placeholder="Dirección de entrega">
+
+    <input
+      type="text"
+      id="telefono"
+      placeholder="Teléfono">
+
+    <select id="tipo">
+
+      <option value="">
+        Selecciona el tipo de pedido
+      </option>
+
+      <option value="Comida">
+        Comida
+      </option>
+
+      <option value="Paquete">
+        Paquete
+      </option>
+
+      <option value="Documentos">
+        Documentos
+      </option>
+
+      <option value="Otro">
+        Otro
+      </option>
+
+    </select>
+
+    <textarea
+      id="descripcion"
+      placeholder="Descripción del pedido"></textarea>
+
+    <button onclick="hacerPedido()">
+      🚚 Solicitar entrega
+    </button>
+
+    <div id="mensaje"></div>
+
+  </div>
+
+
+  <!-- ESTADO DEL PEDIDO -->
+
+  <div class="tarjeta">
+
+    <h2>📋 Seguimiento de mi pedido</h2>
+
+    <div id="seguimiento">
+
       <div class="sin-pedido">
-        <h3>📭 No hay pedidos disponibles</h3>
-        <p>Cuando un cliente realice un pedido aparecerá aquí.</p>
+        📭 Todavía no tienes pedidos.
       </div>
+
     </div>
 
   </div>
 
-  <div class="tarjeta" id="controlContainer" style="display:none;">
-
-    <h2>🚚 Control de entrega</h2>
-
-    <div class="estado" id="estado">
-      Pendiente
-    </div>
-
-    <button class="recibir" onclick="cambiarEstado('Pedido recibido')">
-      📥 Pedido recibido
-    </button>
-
-    <button class="preparar" onclick="cambiarEstado('En preparación')">
-      👨‍🍳 En preparación
-    </button>
-
-    <button class="camino" onclick="cambiarEstado('En camino')">
-      🚚 En camino
-    </button>
-
-    <button class="entregado" onclick="cambiarEstado('Entregado')">
-      📍 Entregado
-    </button>
-
-    <button class="completado" onclick="cambiarEstado('Entrega completada')">
-      ✅ Entrega completada
-    </button>
-
-  </div>
-
-  <div class="tarjeta">
-
-    <h2>📋 Historial del pedido</h2>
-
-    <div class="historial" id="historial">
-      <p>No hay actividad todavía.</p>
-    </div>
-
-  </div>
 
   <button class="salir" onclick="salir()">
     Cerrar sesión
@@ -190,128 +236,286 @@
 
 </div>
 
+
 <script>
 
-function cargarPedido() {
 
-  const datos = localStorage.getItem("ultimoPedido");
+function hacerPedido() {
 
-  if (!datos) {
+  const nombre =
+    document.getElementById("nombre").value.trim();
+
+  const direccion =
+    document.getElementById("direccion").value.trim();
+
+  const telefono =
+    document.getElementById("telefono").value.trim();
+
+  const tipo =
+    document.getElementById("tipo").value;
+
+  const descripcion =
+    document.getElementById("descripcion").value.trim();
+
+
+  if (!nombre || !direccion || !telefono || !tipo) {
+
+    document.getElementById("mensaje").style.color =
+      "#dc2626";
+
+    document.getElementById("mensaje").innerText =
+      "❌ Por favor completa todos los campos.";
+
     return;
   }
 
-  const pedido = JSON.parse(datos);
 
-  document.getElementById("controlContainer").style.display = "block";
+  const pedido = {
 
-  document.getElementById("pedidoContainer").innerHTML = `
+    nombre: nombre,
 
-    <div class="dato">
-      <strong>👤 Cliente:</strong><br>
-      ${pedido.nombre}
-    </div>
+    direccion: direccion,
 
-    <div class="dato">
-      <strong>📍 Dirección:</strong><br>
-      ${pedido.direccion}
-    </div>
+    telefono: telefono,
 
-    <div class="dato">
-      <strong>📞 Teléfono:</strong><br>
-      ${pedido.telefono}
-    </div>
+    tipo: tipo,
 
-    <div class="dato">
-      <strong>📦 Tipo de pedido:</strong><br>
-      ${pedido.tipo}
-    </div>
+    descripcion: descripcion,
 
-    <div class="dato">
-      <strong>📝 Descripción:</strong><br>
-      ${pedido.descripcion || "Sin descripción"}
-    </div>
+    estado: "Pendiente",
 
-  `;
+    historial: []
 
-  document.getElementById("estado").innerText =
-    pedido.estado || "Pendiente";
+  };
 
-  mostrarHistorial(pedido);
-}
-
-
-function cambiarEstado(nuevoEstado) {
-
-  const datos = localStorage.getItem("ultimoPedido");
-
-  if (!datos) {
-    alert("No hay ningún pedido.");
-    return;
-  }
-
-  const pedido = JSON.parse(datos);
-
-  pedido.estado = nuevoEstado;
-
-  if (!pedido.historial) {
-    pedido.historial = [];
-  }
-
-  pedido.historial.push({
-    estado: nuevoEstado,
-    fecha: new Date().toLocaleString()
-  });
 
   localStorage.setItem(
     "ultimoPedido",
     JSON.stringify(pedido)
   );
 
-  document.getElementById("estado").innerText =
-    nuevoEstado;
 
-  mostrarHistorial(pedido);
+  document.getElementById("mensaje").style.color =
+    "#16a34a";
+
+  document.getElementById("mensaje").innerText =
+    "✅ Pedido registrado correctamente.";
+
+
+  mostrarPedido(pedido);
 
 }
 
 
-function mostrarHistorial(pedido) {
+function mostrarPedido(pedido) {
 
-  const historial = document.getElementById("historial");
+  const seguimiento =
+    document.getElementById("seguimiento");
 
-  if (!pedido.historial || pedido.historial.length === 0) {
 
-    historial.innerHTML =
-      "<p>No hay actividad todavía.</p>";
+  let estado = pedido.estado || "Pendiente";
 
+
+  seguimiento.innerHTML = `
+
+    <div class="pedido">
+
+      <div class="dato">
+        <strong>👤 Cliente:</strong><br>
+        ${pedido.nombre}
+      </div>
+
+      <div class="dato">
+        <strong>📍 Dirección:</strong><br>
+        ${pedido.direccion}
+      </div>
+
+      <div class="dato">
+        <strong>📞 Teléfono:</strong><br>
+        ${pedido.telefono}
+      </div>
+
+      <div class="dato">
+        <strong>📦 Tipo:</strong><br>
+        ${pedido.tipo}
+      </div>
+
+      <div class="dato">
+        <strong>📝 Pedido:</strong><br>
+        ${pedido.descripcion || "Sin descripción"}
+      </div>
+
+      <div class="estado">
+        Estado actual: ${estado}
+      </div>
+
+
+      <div class="pasos">
+
+        <div id="paso1" class="paso">
+          📋 Pedido realizado
+        </div>
+
+        <div id="paso2" class="paso">
+          📥 Pedido recibido
+        </div>
+
+        <div id="paso3" class="paso">
+          👨‍🍳 En preparación
+        </div>
+
+        <div id="paso4" class="paso">
+          🚚 En camino
+        </div>
+
+        <div id="paso5" class="paso">
+          📍 Entregado
+        </div>
+
+        <div id="paso6" class="paso">
+          ✅ Entrega completada
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  actualizarPasos(estado);
+
+}
+
+
+function actualizarPasos(estado) {
+
+  const pasos = [
+
+    "paso1",
+    "paso2",
+    "paso3",
+    "paso4",
+    "paso5",
+    "paso6"
+
+  ];
+
+
+  pasos.forEach(function(id) {
+
+    document.getElementById(id)
+      .classList.remove("activo");
+
+    document.getElementById(id)
+      .classList.remove("completado");
+
+  });
+
+
+  let numero = 1;
+
+
+  if (estado === "Pedido recibido") {
+    numero = 2;
+  }
+
+  else if (estado === "En preparación") {
+    numero = 3;
+  }
+
+  else if (estado === "En camino") {
+    numero = 4;
+  }
+
+  else if (estado === "Entregado") {
+    numero = 5;
+  }
+
+  else if (estado === "Entrega completada") {
+    numero = 6;
+  }
+
+
+  for (let i = 1; i <= 6; i++) {
+
+    const elemento =
+      document.getElementById("paso" + i);
+
+    if (!elemento) continue;
+
+
+    if (i < numero) {
+
+      elemento.classList.add("completado");
+
+    }
+
+    else if (i === numero) {
+
+      elemento.classList.add("activo");
+
+    }
+
+  }
+
+}
+
+
+function cargarPedido() {
+
+  const datos =
+    localStorage.getItem("ultimoPedido");
+
+
+  if (!datos) {
     return;
   }
 
-  historial.innerHTML = "";
 
-  pedido.historial.forEach(function(item) {
+  const pedido = JSON.parse(datos);
 
-    const linea = document.createElement("p");
+  mostrarPedido(pedido);
 
-    linea.innerHTML =
-      "✅ <strong>" +
-      item.estado +
-      "</strong> — " +
-      item.fecha;
+}
 
-    historial.appendChild(linea);
 
-  });
+function revisarCambios() {
+
+  const datos =
+    localStorage.getItem("ultimoPedido");
+
+
+  if (!datos) {
+    return;
+  }
+
+
+  const pedido = JSON.parse(datos);
+
+  mostrarPedido(pedido);
 
 }
 
 
 function salir() {
-  window.location.href = "index.html";
+
+  window.location.href =
+    "index.html";
+
 }
 
 
 cargarPedido();
+
+
+/*
+  Revisa periódicamente si la empresa
+  cambió el estado del pedido.
+*/
+
+setInterval(revisarCambios, 2000);
+
 
 </script>
 
