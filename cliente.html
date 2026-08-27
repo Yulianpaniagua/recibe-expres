@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
   <title>Recibe Expres - Cliente</title>
 
   <style>
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -16,43 +22,37 @@
     body {
       min-height: 100vh;
       background: #eff6ff;
-      padding: 20px;
+      padding: 25px;
     }
 
     .contenedor {
-      max-width: 900px;
+      max-width: 850px;
       margin: auto;
     }
 
     .encabezado {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: #2563eb;
       color: white;
       padding: 25px;
-      border-radius: 18px;
+      border-radius: 15px;
       margin-bottom: 20px;
-      box-shadow: 0 5px 15px rgba(0,0,0,.15);
     }
 
     .encabezado h1 {
       margin-bottom: 8px;
+      font-size: 30px;
     }
 
     .tarjeta {
       background: white;
-      padding: 22px;
-      border-radius: 18px;
+      padding: 25px;
+      border-radius: 15px;
       margin-bottom: 20px;
-      box-shadow: 0 5px 15px rgba(0,0,0,.08);
+      box-shadow: 0 5px 15px rgba(0,0,0,.10);
     }
 
     h2 {
-      margin-bottom: 15px;
-      color: #1e3a8a;
-    }
-
-    h3 {
-      margin: 15px 0 10px;
-      color: #333;
+      margin-bottom: 18px;
     }
 
     input,
@@ -61,51 +61,31 @@
       width: 100%;
       padding: 13px;
       margin: 7px 0;
-      border: 1px solid #d1d5db;
-      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
       font-size: 15px;
     }
 
     textarea {
-      min-height: 90px;
+      min-height: 100px;
       resize: vertical;
     }
 
     button {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       margin-top: 10px;
       border: none;
       border-radius: 9px;
       background: #2563eb;
       color: white;
       font-size: 16px;
-      font-weight: bold;
       cursor: pointer;
+      font-weight: bold;
     }
 
     button:hover {
       background: #1d4ed8;
-    }
-
-    .boton-carrito {
-      background: #16a34a;
-    }
-
-    .boton-carrito:hover {
-      background: #15803d;
-    }
-
-    .eliminar {
-      background: #dc2626;
-      padding: 7px;
-      width: auto;
-      margin: 0;
-      font-size: 13px;
-    }
-
-    .eliminar:hover {
-      background: #b91c1c;
     }
 
     .salir {
@@ -116,84 +96,57 @@
       background: #b91c1c;
     }
 
-    .producto {
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .producto-info {
-      flex: 1;
-    }
-
-    .producto-info strong {
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .precio {
-      color: #2563eb;
-      font-weight: bold;
-    }
-
-    .carrito-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #eee;
-      padding: 12px 0;
-      gap: 10px;
-    }
-
-    .total {
-      text-align: right;
-      font-size: 20px;
-      font-weight: bold;
-      color: #16a34a;
-      margin-top: 15px;
-    }
-
     #mensaje {
       margin-top: 15px;
-      font-weight: bold;
-      padding: 10px;
+      padding: 12px;
       border-radius: 8px;
+      font-weight: bold;
+      text-align: center;
     }
 
-    .oculto {
-      display: none;
+    .pedido {
+      border: 2px solid #dbeafe;
+      border-radius: 14px;
+      padding: 20px;
+      background: #f8fafc;
+    }
+
+    .dato {
+      padding: 12px;
+      margin: 8px 0;
+      background: white;
+      border-radius: 8px;
+      border-left: 4px solid #2563eb;
     }
 
     .estado {
-      text-align: center;
-      padding: 15px;
+      margin-top: 20px;
+      padding: 20px;
       border-radius: 12px;
       background: #fef3c7;
       color: #92400e;
-      font-size: 20px;
+      text-align: center;
+      font-size: 21px;
       font-weight: bold;
-      margin-bottom: 20px;
+    }
+
+    .estado.completado {
+      background: #dcfce7;
+      color: #166534;
     }
 
     .pasos {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
       margin-top: 20px;
     }
 
     .paso {
-      text-align: center;
-      padding: 10px 5px;
-      border-radius: 8px;
+      padding: 14px;
+      border-radius: 9px;
       background: #e5e7eb;
       color: #6b7280;
-      font-size: 12px;
       font-weight: bold;
     }
 
@@ -202,345 +155,250 @@
       color: white;
     }
 
-    .pedido-dato {
-      padding: 8px 0;
-      border-bottom: 1px solid #eee;
+    .paso.completado {
+      background: #16a34a;
+      color: white;
     }
 
-    .pedido-dato strong {
-      color: #374151;
+    .historial {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+    }
+
+    .historial-item {
+      padding: 11px;
+      margin: 6px 0;
+      background: #f1f5f9;
+      border-radius: 8px;
     }
 
     .sin-pedido {
-      color: #6b7280;
       text-align: center;
-      padding: 20px;
+      padding: 30px;
+      color: #64748b;
+      font-size: 18px;
     }
 
-    @media (max-width: 650px) {
-      .pasos {
-        grid-template-columns: 1fr;
-      }
-
-      .producto {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .carrito-item {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+    .actualizar {
+      background: #0ea5e9;
     }
+
+    .actualizar:hover {
+      background: #0284c7;
+    }
+
+    @media (max-width: 600px) {
+
+      body {
+        padding: 15px;
+      }
+
+      .tarjeta {
+        padding: 18px;
+      }
+
+      .encabezado h1 {
+        font-size: 25px;
+      }
+
+    }
+
   </style>
+
 </head>
+
 
 <body>
 
 <div class="contenedor">
 
+
+  <!-- ENCABEZADO -->
+
   <div class="encabezado">
+
     <h1>👤 Área del Cliente</h1>
-    <p>Bienvenido a Recibe Expres 🚚</p>
+
+    <p>
+      Bienvenido a Recibe Expres
+    </p>
+
   </div>
 
-  <!-- PRODUCTOS -->
+
+  <!-- CREAR PEDIDO -->
+
   <div class="tarjeta">
-    <h2>🛒 Realizar pedido</h2>
 
-    <h3>Selecciona lo que deseas enviar o solicitar</h3>
+    <h2>📦 Realizar un pedido</h2>
 
-    <div class="producto">
-      <div class="producto-info">
-        <strong>🍔 Comida</strong>
-        <span>Servicio de entrega de comida</span>
-        <div class="precio">$10.000</div>
-      </div>
-      <button onclick="agregarCarrito('Comida', 10000)">
-        Agregar
-      </button>
-    </div>
-
-    <div class="producto">
-      <div class="producto-info">
-        <strong>📦 Paquete</strong>
-        <span>Entrega de paquetes</span>
-        <div class="precio">$15.000</div>
-      </div>
-      <button onclick="agregarCarrito('Paquete', 15000)">
-        Agregar
-      </button>
-    </div>
-
-    <div class="producto">
-      <div class="producto-info">
-        <strong>📄 Documentos</strong>
-        <span>Entrega rápida de documentos</span>
-        <div class="precio">$8.000</div>
-      </div>
-      <button onclick="agregarCarrito('Documentos', 8000)">
-        Agregar
-      </button>
-    </div>
-
-    <div class="producto">
-      <div class="producto-info">
-        <strong>🚚 Otro servicio</strong>
-        <span>Servicio personalizado</span>
-        <div class="precio">$12.000</div>
-      </div>
-      <button onclick="agregarCarrito('Otro', 12000)">
-        Agregar
-      </button>
-    </div>
-  </div>
-
-  <!-- CARRITO -->
-  <div class="tarjeta">
-    <h2>🛍️ Mi carrito</h2>
-
-    <div id="carrito">
-      <div class="sin-pedido">
-        El carrito está vacío.
-      </div>
-    </div>
-
-    <div class="total">
-      Total: $<span id="total">0</span>
-    </div>
-  </div>
-
-  <!-- DATOS DE ENTREGA -->
-  <div class="tarjeta">
-    <h2>📍 Datos de entrega</h2>
 
     <input
       type="text"
       id="nombre"
       placeholder="Nombre completo">
 
+
     <input
       type="text"
       id="direccion"
       placeholder="Dirección de entrega">
+
 
     <input
       type="text"
       id="telefono"
       placeholder="Teléfono">
 
-    <input
-      type="text"
-      id="referencia"
-      placeholder="Referencia o punto de entrega">
+
+    <select id="tipo">
+
+      <option value="">
+        Selecciona el tipo de pedido
+      </option>
+
+      <option value="Comida">
+        🍔 Comida
+      </option>
+
+      <option value="Paquete">
+        📦 Paquete
+      </option>
+
+      <option value="Documentos">
+        📄 Documentos
+      </option>
+
+      <option value="Otro">
+        📋 Otro
+      </option>
+
+    </select>
+
 
     <textarea
       id="descripcion"
-      placeholder="Instrucciones o detalles del pedido"></textarea>
+      placeholder="Descripción del pedido"></textarea>
+
 
     <button onclick="hacerPedido()">
-      🚚 CONFIRMAR PEDIDO
+
+      🚚 Solicitar entrega
+
     </button>
 
+
     <div id="mensaje"></div>
+
   </div>
+
 
   <!-- SEGUIMIENTO -->
+
   <div class="tarjeta">
-    <h2>📋 Seguimiento de mi pedido</h2>
 
-    <div id="sinPedido" class="sin-pedido">
-      Todavía no tienes ningún pedido.
-    </div>
+    <h2>
+      📋 Seguimiento de mi pedido
+    </h2>
 
-    <div id="seguimiento" class="oculto">
 
-      <div class="estado" id="estadoActual">
-        Pendiente
-      </div>
+    <div id="seguimiento">
 
-      <div class="pedido-dato">
-        <strong>Número de pedido:</strong>
-        <span id="numeroPedido"></span>
-      </div>
+      <div class="sin-pedido">
 
-      <div class="pedido-dato">
-        <strong>Cliente:</strong>
-        <span id="mostrarNombre"></span>
-      </div>
-
-      <div class="pedido-dato">
-        <strong>Dirección:</strong>
-        <span id="mostrarDireccion"></span>
-      </div>
-
-      <div class="pedido-dato">
-        <strong>Teléfono:</strong>
-        <span id="mostrarTelefono"></span>
-      </div>
-
-      <div class="pedido-dato">
-        <strong>Pedido:</strong>
-        <span id="mostrarPedido"></span>
-      </div>
-
-      <div class="pedido-dato">
-        <strong>Total:</strong>
-        $<span id="mostrarTotal"></span>
-      </div>
-
-      <div class="pasos">
-
-        <div class="paso" id="paso1">
-          📝<br>Pedido recibido
-        </div>
-
-        <div class="paso" id="paso2">
-          👨‍🍳<br>En preparación
-        </div>
-
-        <div class="paso" id="paso3">
-          🚚<br>En camino
-        </div>
-
-        <div class="paso" id="paso4">
-          📍<br>Entregado
-        </div>
-
-        <div class="paso" id="paso5">
-          ✅<br>Completado
-        </div>
+        📭 Todavía no tienes pedidos.
 
       </div>
 
     </div>
+
+
+    <button
+      class="actualizar"
+      onclick="cargarPedido()">
+
+      🔄 Actualizar estado
+
+    </button>
+
   </div>
 
-  <button class="salir" onclick="salir()">
+
+  <!-- CERRAR SESIÓN -->
+
+  <button
+    class="salir"
+    onclick="salir()">
+
     Cerrar sesión
+
   </button>
+
 
 </div>
 
+
 <script>
 
-let carrito = [];
 
-function agregarCarrito(tipo, precio) {
-
-  carrito.push({
-    tipo: tipo,
-    precio: precio
-  });
-
-  mostrarCarrito();
-}
-
-function mostrarCarrito() {
-
-  const contenedor = document.getElementById("carrito");
-  const totalElemento = document.getElementById("total");
-
-  if (carrito.length === 0) {
-
-    contenedor.innerHTML =
-      '<div class="sin-pedido">El carrito está vacío.</div>';
-
-    totalElemento.innerText = "0";
-
-    return;
-  }
-
-  let html = "";
-  let total = 0;
-
-  carrito.forEach((producto, index) => {
-
-    total += producto.precio;
-
-    html += `
-      <div class="carrito-item">
-
-        <div>
-          <strong>${producto.tipo}</strong><br>
-          $${producto.precio.toLocaleString()}
-        </div>
-
-        <button
-          class="eliminar"
-          onclick="eliminarProducto(${index})">
-          Eliminar
-        </button>
-
-      </div>
-    `;
-  });
-
-  contenedor.innerHTML = html;
-
-  totalElemento.innerText =
-    total.toLocaleString();
-}
-
-function eliminarProducto(index) {
-
-  carrito.splice(index, 1);
-
-  mostrarCarrito();
-}
+/* ==========================================
+   CREAR PEDIDO
+========================================== */
 
 function hacerPedido() {
 
   const nombre =
-    document.getElementById("nombre").value.trim();
+    document.getElementById("nombre")
+      .value.trim();
+
 
   const direccion =
-    document.getElementById("direccion").value.trim();
+    document.getElementById("direccion")
+      .value.trim();
+
 
   const telefono =
-    document.getElementById("telefono").value.trim();
+    document.getElementById("telefono")
+      .value.trim();
 
-  const referencia =
-    document.getElementById("referencia").value.trim();
+
+  const tipo =
+    document.getElementById("tipo")
+      .value;
+
 
   const descripcion =
-    document.getElementById("descripcion").value.trim();
+    document.getElementById("descripcion")
+      .value.trim();
+
 
   const mensaje =
     document.getElementById("mensaje");
 
-  if (carrito.length === 0) {
 
-    mensaje.style.color = "#dc2626";
-    mensaje.style.background = "#fee2e2";
+  if (
+    !nombre ||
+    !direccion ||
+    !telefono ||
+    !tipo
+  ) {
+
+    mensaje.style.background =
+      "#fee2e2";
+
+    mensaje.style.color =
+      "#b91c1c";
+
     mensaje.innerText =
-      "🛒 Primero agrega algo al carrito.";
+      "❌ Por favor completa todos los campos.";
 
     return;
+
   }
 
-  if (!nombre || !direccion || !telefono) {
-
-    mensaje.style.color = "#dc2626";
-    mensaje.style.background = "#fee2e2";
-    mensaje.innerText =
-      "⚠️ Completa tu nombre, dirección y teléfono.";
-
-    return;
-  }
-
-  let total = 0;
-
-  carrito.forEach(producto => {
-    total += producto.precio;
-  });
-
-  const numeroPedido =
-    "RX-" + Date.now();
 
   const pedido = {
-
-    numero: numeroPedido,
 
     nombre: nombre,
 
@@ -548,174 +406,626 @@ function hacerPedido() {
 
     telefono: telefono,
 
-    referencia: referencia,
+    tipo: tipo,
 
     descripcion: descripcion,
 
-    productos: carrito,
+    estado: "Pendiente",
 
-    total: total,
+    historial: [
 
-    estado: "Pedido recibido",
+      {
+        estado: "Pendiente",
+        fecha: new Date()
+          .toLocaleString("es-ES")
+      }
 
-    fecha: new Date().toLocaleString()
+    ]
 
   };
 
-  /*
-    Guardamos el pedido para que CLIENTE y EMPRESA
-    puedan utilizar la misma información.
-  */
 
   localStorage.setItem(
     "ultimoPedido",
     JSON.stringify(pedido)
   );
 
-  localStorage.setItem(
-    "pedidoActual",
-    JSON.stringify(pedido)
-  );
 
-  mensaje.style.color = "#166534";
-  mensaje.style.background = "#dcfce7";
+  mensaje.style.background =
+    "#dcfce7";
+
+  mensaje.style.color =
+    "#166534";
 
   mensaje.innerText =
-    "✅ Pedido enviado correctamente. Número: " +
-    numeroPedido;
+    "✅ Pedido registrado correctamente.";
 
-  mostrarSeguimiento();
 
-  carrito = [];
+  mostrarPedido(pedido);
 
-  mostrarCarrito();
 
-  document.getElementById("descripcion").value = "";
+  /* Limpiar formulario */
+
+  document.getElementById("nombre")
+    .value = "";
+
+  document.getElementById("direccion")
+    .value = "";
+
+  document.getElementById("telefono")
+    .value = "";
+
+  document.getElementById("tipo")
+    .value = "";
+
+  document.getElementById("descripcion")
+    .value = "";
 
 }
 
 
-/* =========================
-   MOSTRAR SEGUIMIENTO
-========================= */
+/* ==========================================
+   MOSTRAR PEDIDO
+========================================== */
 
-function mostrarSeguimiento() {
+function mostrarPedido(pedido) {
 
-  const datos =
-    localStorage.getItem("pedidoActual");
+  const seguimiento =
+    document.getElementById("seguimiento");
 
-  if (!datos) {
 
-    document.getElementById("sinPedido")
-      .classList.remove("oculto");
+  if (!pedido) {
 
-    document.getElementById("seguimiento")
-      .classList.add("oculto");
+    seguimiento.innerHTML = `
+
+      <div class="sin-pedido">
+
+        📭 Todavía no tienes pedidos.
+
+      </div>
+
+    `;
 
     return;
+
   }
 
-  const pedido = JSON.parse(datos);
 
-  document.getElementById("sinPedido")
-    .classList.add("oculto");
+  const nombre =
+    pedido.nombre || "No especificado";
 
-  document.getElementById("seguimiento")
-    .classList.remove("oculto");
 
-  document.getElementById("numeroPedido")
-    .innerText = pedido.numero || "";
+  const direccion =
+    pedido.direccion || "No especificada";
 
-  document.getElementById("mostrarNombre")
-    .innerText = pedido.nombre || "";
 
-  document.getElementById("mostrarDireccion")
-    .innerText = pedido.direccion || "";
+  const telefono =
+    pedido.telefono || "No especificado";
 
-  document.getElementById("mostrarTelefono")
-    .innerText = pedido.telefono || "";
 
-  document.getElementById("mostrarPedido")
-    .innerText =
-      pedido.productos
-        .map(p => p.tipo)
-        .join(", ");
+  const tipo =
+    pedido.tipo || "No especificado";
 
-  document.getElementById("mostrarTotal")
-    .innerText =
-      Number(pedido.total || 0)
-        .toLocaleString();
 
-  document.getElementById("estadoActual")
-    .innerText =
-      "📦 " + (pedido.estado || "Pedido recibido");
+  const descripcion =
+    pedido.descripcion || "Sin descripción";
 
-  actualizarPasos(pedido.estado);
+
+  const estado =
+    pedido.estado || "Pendiente";
+
+
+  let claseEstado = "";
+
+
+  if (
+    estado === "Entrega completada"
+  ) {
+
+    claseEstado = "completado";
+
+  }
+
+
+  seguimiento.innerHTML = `
+
+    <div class="pedido">
+
+
+      <div class="dato">
+
+        <strong>
+          👤 Cliente:
+        </strong>
+
+        <br>
+
+        ${nombre}
+
+      </div>
+
+
+      <div class="dato">
+
+        <strong>
+          📍 Dirección:
+        </strong>
+
+        <br>
+
+        ${direccion}
+
+      </div>
+
+
+      <div class="dato">
+
+        <strong>
+          📞 Teléfono:
+        </strong>
+
+        <br>
+
+        ${telefono}
+
+      </div>
+
+
+      <div class="dato">
+
+        <strong>
+          📦 Tipo de pedido:
+        </strong>
+
+        <br>
+
+        ${tipo}
+
+      </div>
+
+
+      <div class="dato">
+
+        <strong>
+          📝 Descripción:
+        </strong>
+
+        <br>
+
+        ${descripcion}
+
+      </div>
+
+
+      <div class="estado ${claseEstado}">
+
+        Estado actual:
+
+        <br><br>
+
+        ${obtenerIcono(estado)}
+
+        ${estado}
+
+      </div>
+
+
+      <div class="pasos">
+
+
+        <div
+          id="paso1"
+          class="paso">
+
+          📋 Pedido realizado
+
+        </div>
+
+
+        <div
+          id="paso2"
+          class="paso">
+
+          📥 Pedido recibido
+
+        </div>
+
+
+        <div
+          id="paso3"
+          class="paso">
+
+          👨‍🍳 En preparación
+
+        </div>
+
+
+        <div
+          id="paso4"
+          class="paso">
+
+          🚚 En camino
+
+        </div>
+
+
+        <div
+          id="paso5"
+          class="paso">
+
+          📍 Entregado
+
+        </div>
+
+
+        <div
+          id="paso6"
+          class="paso">
+
+          ✅ Entrega completada
+
+        </div>
+
+
+      </div>
+
+
+      ${
+        mostrarHistorial(pedido)
+      }
+
+
+    </div>
+
+  `;
+
+
+  actualizarPasos(estado);
 
 }
 
 
-/* =========================
-   PASOS DEL PEDIDO
-========================= */
+/* ==========================================
+   ACTUALIZAR PASOS
+========================================== */
 
 function actualizarPasos(estado) {
 
   const pasos = [
-    "Pedido recibido",
-    "En preparación",
-    "En camino",
-    "Entregado",
-    "Entrega completada"
+
+    "paso1",
+    "paso2",
+    "paso3",
+    "paso4",
+    "paso5",
+    "paso6"
+
   ];
 
-  let posicion = pasos.indexOf(estado);
 
-  if (posicion === -1) {
-    posicion = 0;
+  let numero = 1;
+
+
+  if (
+    estado === "Pedido recibido"
+  ) {
+
+    numero = 2;
+
   }
 
-  for (let i = 1; i <= 5; i++) {
+  else if (
+    estado === "En preparación"
+  ) {
+
+    numero = 3;
+
+  }
+
+  else if (
+    estado === "En camino"
+  ) {
+
+    numero = 4;
+
+  }
+
+  else if (
+    estado === "Entregado"
+  ) {
+
+    numero = 5;
+
+  }
+
+  else if (
+    estado === "Entrega completada"
+  ) {
+
+    numero = 6;
+
+  }
+
+
+  pasos.forEach(function(id) {
 
     const elemento =
-      document.getElementById("paso" + i);
+      document.getElementById(id);
 
-    elemento.classList.remove("activo");
 
-    if (i - 1 <= posicion) {
-      elemento.classList.add("activo");
+    if (!elemento) {
+      return;
     }
+
+
+    elemento.classList.remove(
+      "activo"
+    );
+
+
+    elemento.classList.remove(
+      "completado"
+    );
+
+  });
+
+
+  for (
+    let i = 1;
+    i <= 6;
+    i++
+  ) {
+
+    const elemento =
+      document.getElementById(
+        "paso" + i
+      );
+
+
+    if (!elemento) {
+      continue;
+    }
+
+
+    if (i < numero) {
+
+      elemento.classList.add(
+        "completado"
+      );
+
+    }
+
+    else if (i === numero) {
+
+      elemento.classList.add(
+        "activo"
+      );
+
+    }
+
   }
+
 }
 
 
-/* =========================
-   ACTUALIZAR AUTOMÁTICAMENTE
-========================= */
+/* ==========================================
+   ICONOS
+========================================== */
 
-setInterval(function() {
+function obtenerIcono(estado) {
 
-  mostrarSeguimiento();
+  if (
+    estado === "Pendiente"
+  ) {
 
-}, 2000);
+    return "⏳";
+
+  }
 
 
-/* Mostrar pedido al abrir la página */
+  if (
+    estado === "Pedido recibido"
+  ) {
 
-mostrarSeguimiento();
+    return "📥";
+
+  }
 
 
-/* =========================
+  if (
+    estado === "En preparación"
+  ) {
+
+    return "👨‍🍳";
+
+  }
+
+
+  if (
+    estado === "En camino"
+  ) {
+
+    return "🚚";
+
+  }
+
+
+  if (
+    estado === "Entregado"
+  ) {
+
+    return "📍";
+
+  }
+
+
+  if (
+    estado === "Entrega completada"
+  ) {
+
+    return "✅";
+
+  }
+
+
+  return "📦";
+
+}
+
+
+/* ==========================================
+   HISTORIAL
+========================================== */
+
+function mostrarHistorial(pedido) {
+
+  if (
+    !Array.isArray(pedido.historial) ||
+    pedido.historial.length === 0
+  ) {
+
+    return "";
+
+  }
+
+
+  let html = `
+
+    <div class="historial">
+
+      <h3>
+        📋 Historial del pedido
+      </h3>
+
+  `;
+
+
+  pedido.historial.forEach(
+    function(item) {
+
+      html += `
+
+        <div class="historial-item">
+
+          ${obtenerIcono(item.estado)}
+
+          <strong>
+            ${item.estado}
+          </strong>
+
+          <br>
+
+          <small>
+            ${item.fecha || ""}
+          </small>
+
+        </div>
+
+      `;
+
+    }
+  );
+
+
+  html += `
+
+    </div>
+
+  `;
+
+
+  return html;
+
+}
+
+
+/* ==========================================
+   CARGAR PEDIDO
+========================================== */
+
+function cargarPedido() {
+
+  const datos =
+    localStorage.getItem(
+      "ultimoPedido"
+    );
+
+
+  if (!datos) {
+
+    mostrarPedido(null);
+
+    return;
+
+  }
+
+
+  let pedido;
+
+
+  try {
+
+    pedido = JSON.parse(datos);
+
+  }
+
+  catch (error) {
+
+    mostrarPedido(null);
+
+    return;
+
+  }
+
+
+  mostrarPedido(pedido);
+
+}
+
+
+/* ==========================================
+   REVISAR CAMBIOS
+========================================== */
+
+function revisarCambios() {
+
+  cargarPedido();
+
+}
+
+
+/* ==========================================
    CERRAR SESIÓN
-========================= */
+========================================== */
 
 function salir() {
 
-  window.location.href = "index.html";
+  window.location.href =
+    "index.html";
 
 }
+
+
+/* ==========================================
+   INICIAR
+========================================== */
+
+cargarPedido();
+
+
+/*
+   Revisar cada 2 segundos
+   si la empresa cambió el estado.
+*/
+
+setInterval(
+  revisarCambios,
+  2000
+);
+
 
 </script>
 
 </body>
+
 </html>
