@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recibe Expres</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e40af);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .contenedor {
+      background: white;
+      width: 100%;
+      max-width: 500px;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.3);
+      text-align: center;
+    }
+
+    h1 {
+      color: #1e40af;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .empresa {
+      background: #16a34a;
+    }
+
+    .empresa:hover {
+      background: #15803d;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+
+    .volver {
+      background: #64748b;
+    }
+
+    .mensaje {
+      margin-top: 15px;
+      color: #dc2626;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="contenedor">
+
+    <!-- INICIO -->
+    <div id="inicio">
+      <h1>Recibe Expres</h1>
+      <p>Selecciona cómo deseas ingresar</p>
+
+      <button onclick="mostrar('cliente')">
+        👤 Soy Cliente
+      </button>
+
+      <button class="empresa" onclick="mostrar('empresa')">
+        🏢 Soy Empresa
+      </button>
+    </div>
+
+    <!-- CLIENTE -->
+    <div id="cliente" class="oculto">
+      <h1>Acceso Cliente</h1>
+      <p>Inicia sesión o regístrate como cliente.</p>
+
+      <input type="text" id="usuarioCliente" placeholder="Usuario">
+      <input type="password" id="claveCliente" placeholder="Contraseña">
+
+      <button onclick="iniciarCliente()">Iniciar sesión</button>
+      <button onclick="registrarCliente()">Registrarme</button>
+      <button class="volver" onclick="volver()">Volver</button>
+
+      <div id="mensajeCliente" class="mensaje"></div>
+    </div>
+
+    <!-- EMPRESA -->
+    <div id="empresa" class="oculto">
+      <h1>Acceso Empresa</h1>
+      <p>Inicia sesión o regístrate como empresa.</p>
+
+      <input type="text" id="usuarioEmpresa" placeholder="Usuario de empresa">
+      <input type="password" id="claveEmpresa" placeholder="Contraseña">
+
+      <button onclick="iniciarEmpresa()">Iniciar sesión</button>
+      <button onclick="registrarEmpresa()">Registrar empresa</button>
+      <button class="volver" onclick="volver()">Volver</button>
+
+      <div id="mensajeEmpresa" class="mensaje"></div>
+    </div>
+
+  </div>
+
+  <script>
+
+    function mostrar(tipo) {
+      document.getElementById("inicio").classList.add("oculto");
+
+      document.getElementById("cliente").classList.add("oculto");
+      document.getElementById("empresa").classList.add("oculto");
+
+      document.getElementById(tipo).classList.remove("oculto");
+    }
+
+    function volver() {
+      document.getElementById("cliente").classList.add("oculto");
+      document.getElementById("empresa").classList.add("oculto");
+      document.getElementById("inicio").classList.remove("oculto");
+    }
+
+    function registrarCliente() {
+      const usuario = document.getElementById("usuarioCliente").value;
+      const clave = document.getElementById("claveCliente").value;
+
+      if (!usuario || !clave) {
+        document.getElementById("mensajeCliente").innerText =
+          "Completa usuario y contraseña.";
+        return;
+      }
+
+      localStorage.setItem("clienteUsuario", usuario);
+      localStorage.setItem("clienteClave", clave);
+
+      document.getElementById("mensajeCliente").innerText =
+        "Cliente registrado correctamente.";
+    }
+
+    function iniciarCliente() {
+      const usuario = document.getElementById("usuarioCliente").value;
+      const clave = document.getElementById("claveCliente").value;
+
+      if (
+        usuario === localStorage.getItem("clienteUsuario") &&
+        clave === localStorage.getItem("clienteClave")
+      ) {
+        window.location.href = "cliente.html";
+      } else {
+        document.getElementById("mensajeCliente").innerText =
+          "Usuario o contraseña incorrectos.";
+      }
+    }
+
+    function registrarEmpresa() {
+      const usuario = document.getElementById("usuarioEmpresa").value;
+      const clave = document.getElementById("claveEmpresa").value;
+
+      if (!usuario || !clave) {
+        document.getElementById("mensajeEmpresa").innerText =
+          "Completa usuario y contraseña.";
+        return;
+      }
+
+      localStorage.setItem("empresaUsuario", usuario);
+      localStorage.setItem("empresaClave", clave);
+
+      document.getElementById("mensajeEmpresa").innerText =
+        "Empresa registrada correctamente.";
+    }
+
+    function iniciarEmpresa() {
+      const usuario = document.getElementById("usuarioEmpresa").value;
+      const clave = document.getElementById("claveEmpresa").value;
+
+      if (
+        usuario === localStorage.getItem("empresaUsuario") &&
+        clave === localStorage.getItem("empresaClave")
+      ) {
+        window.location.href = "empresa.html";
+      } else {
+        document.getElementById("mensajeEmpresa").innerText =
+          "Usuario o contraseña incorrectos.";
+      }
+    }
+
+  </script>
+
+</body>
+</html>
