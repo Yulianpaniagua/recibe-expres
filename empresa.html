@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Recibe Expres - Cliente</title>
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Recibe Expres - Empresa</title>
 
   <style>
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -16,21 +21,26 @@
 
     body {
       min-height: 100vh;
-      background: #eff6ff;
+      background: #f0fdf4;
       padding: 25px;
     }
 
     .contenedor {
-      max-width: 850px;
+      max-width: 900px;
       margin: auto;
     }
 
     .encabezado {
-      background: #2563eb;
+      background: #16a34a;
       color: white;
       padding: 25px;
       border-radius: 15px;
       margin-bottom: 20px;
+    }
+
+    .encabezado h1 {
+      margin-bottom: 8px;
+      font-size: 30px;
     }
 
     .tarjeta {
@@ -38,70 +48,36 @@
       padding: 25px;
       border-radius: 15px;
       margin-bottom: 20px;
-      box-shadow: 0 5px 15px rgba(0,0,0,.1);
+      box-shadow: 0 5px 15px rgba(0,0,0,.10);
     }
 
-    h1, h2 {
-      margin-bottom: 10px;
+    h2 {
+      margin-bottom: 18px;
     }
 
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
-
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 10px;
-      border: none;
-      border-radius: 8px;
-      background: #2563eb;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #1d4ed8;
-    }
-
-    .salir {
-      background: #dc2626;
-    }
-
-    .salir:hover {
-      background: #b91c1c;
-    }
-
-    #mensaje {
-      margin-top: 15px;
-      font-weight: bold;
+    .sin-pedido {
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+      font-size: 18px;
     }
 
     .pedido {
-      border: 1px solid #dbeafe;
-      border-radius: 12px;
+      border: 2px solid #dcfce7;
+      border-radius: 14px;
       padding: 20px;
       background: #f8fafc;
     }
 
     .dato {
-      padding: 10px;
-      margin: 7px 0;
       background: white;
+      padding: 12px;
+      margin: 8px 0;
       border-radius: 8px;
+      border-left: 4px solid #16a34a;
     }
 
-    .estado {
+    .estado-actual {
       margin-top: 20px;
       padding: 18px;
       border-radius: 12px;
@@ -112,127 +88,212 @@
       font-weight: bold;
     }
 
-    .pasos {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 20px;
+    .titulo-acciones {
+      margin-top: 25px;
+      margin-bottom: 10px;
     }
 
-    .paso {
-      padding: 13px;
-      border-radius: 8px;
-      background: #e5e7eb;
-      color: #6b7280;
-      font-weight: bold;
+    .botones {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
     }
 
-    .paso.activo {
-      background: #2563eb;
+    .boton-estado {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 9px;
       color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
-    .paso.completado {
+    .recibido {
+      background: #2563eb;
+    }
+
+    .recibido:hover {
+      background: #1d4ed8;
+    }
+
+    .preparacion {
+      background: #f59e0b;
+    }
+
+    .preparacion:hover {
+      background: #d97706;
+    }
+
+    .camino {
+      background: #7c3aed;
+    }
+
+    .camino:hover {
+      background: #6d28d9;
+    }
+
+    .entregado {
+      background: #0891b2;
+    }
+
+    .entregado:hover {
+      background: #0e7490;
+    }
+
+    .completado {
+      background: #16a34a;
+    }
+
+    .completado:hover {
+      background: #15803d;
+    }
+
+    .boton-activo {
+      outline: 4px solid #bbf7d0;
+    }
+
+    .mensaje {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      display: none;
+    }
+
+    .mensaje.exito {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .historial {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+    }
+
+    .historial-item {
+      padding: 10px;
+      margin: 6px 0;
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+
+    .actualizar {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 9px;
       background: #16a34a;
       color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
     }
 
-    .sin-pedido {
-      text-align: center;
-      padding: 25px;
-      color: #64748b;
+    .actualizar:hover {
+      background: #15803d;
     }
+
+    .salir {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 9px;
+      background: #dc2626;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .salir:hover {
+      background: #b91c1c;
+    }
+
+    @media (max-width: 600px) {
+
+      body {
+        padding: 15px;
+      }
+
+      .tarjeta {
+        padding: 18px;
+      }
+
+      .botones {
+        grid-template-columns: 1fr;
+      }
+
+      .encabezado h1 {
+        font-size: 25px;
+      }
+
+    }
+
   </style>
+
 </head>
+
 
 <body>
 
 <div class="contenedor">
 
+
+  <!-- ENCABEZADO -->
+
   <div class="encabezado">
-    <h1>👤 Área del Cliente</h1>
-    <p>Bienvenido a Recibe Expres</p>
-  </div>
 
+    <h1>🏢 Área de la Empresa</h1>
 
-  <!-- REALIZAR PEDIDO -->
-
-  <div class="tarjeta">
-
-    <h2>📦 Realizar un pedido</h2>
-
-    <input
-      type="text"
-      id="nombre"
-      placeholder="Nombre completo">
-
-    <input
-      type="text"
-      id="direccion"
-      placeholder="Dirección de entrega">
-
-    <input
-      type="text"
-      id="telefono"
-      placeholder="Teléfono">
-
-    <select id="tipo">
-
-      <option value="">
-        Selecciona el tipo de pedido
-      </option>
-
-      <option value="Comida">
-        Comida
-      </option>
-
-      <option value="Paquete">
-        Paquete
-      </option>
-
-      <option value="Documentos">
-        Documentos
-      </option>
-
-      <option value="Otro">
-        Otro
-      </option>
-
-    </select>
-
-    <textarea
-      id="descripcion"
-      placeholder="Descripción del pedido"></textarea>
-
-    <button onclick="hacerPedido()">
-      🚚 Solicitar entrega
-    </button>
-
-    <div id="mensaje"></div>
+    <p>
+      Panel de gestión de Recibe Expres
+    </p>
 
   </div>
 
 
-  <!-- ESTADO DEL PEDIDO -->
+  <!-- PEDIDOS -->
 
   <div class="tarjeta">
 
-    <h2>📋 Seguimiento de mi pedido</h2>
+    <h2>📦 Pedidos recibidos</h2>
 
-    <div id="seguimiento">
+    <div id="pedidos">
 
       <div class="sin-pedido">
-        📭 Todavía no tienes pedidos.
+
+        📭 No hay pedidos registrados todavía.
+
       </div>
 
     </div>
 
+    <button
+      class="actualizar"
+      onclick="cargarPedido()">
+
+      🔄 Actualizar pedidos
+
+    </button>
+
   </div>
 
 
-  <button class="salir" onclick="salir()">
+  <!-- CERRAR SESIÓN -->
+
+  <button
+    class="salir"
+    onclick="salir()">
+
     Cerrar sesión
+
   </button>
+
 
 </div>
 
@@ -240,227 +301,9 @@
 <script>
 
 
-function hacerPedido() {
-
-  const nombre =
-    document.getElementById("nombre").value.trim();
-
-  const direccion =
-    document.getElementById("direccion").value.trim();
-
-  const telefono =
-    document.getElementById("telefono").value.trim();
-
-  const tipo =
-    document.getElementById("tipo").value;
-
-  const descripcion =
-    document.getElementById("descripcion").value.trim();
-
-
-  if (!nombre || !direccion || !telefono || !tipo) {
-
-    document.getElementById("mensaje").style.color =
-      "#dc2626";
-
-    document.getElementById("mensaje").innerText =
-      "❌ Por favor completa todos los campos.";
-
-    return;
-  }
-
-
-  const pedido = {
-
-    nombre: nombre,
-
-    direccion: direccion,
-
-    telefono: telefono,
-
-    tipo: tipo,
-
-    descripcion: descripcion,
-
-    estado: "Pendiente",
-
-    historial: []
-
-  };
-
-
-  localStorage.setItem(
-    "ultimoPedido",
-    JSON.stringify(pedido)
-  );
-
-
-  document.getElementById("mensaje").style.color =
-    "#16a34a";
-
-  document.getElementById("mensaje").innerText =
-    "✅ Pedido registrado correctamente.";
-
-
-  mostrarPedido(pedido);
-
-}
-
-
-function mostrarPedido(pedido) {
-
-  const seguimiento =
-    document.getElementById("seguimiento");
-
-
-  let estado = pedido.estado || "Pendiente";
-
-
-  seguimiento.innerHTML = `
-
-    <div class="pedido">
-
-      <div class="dato">
-        <strong>👤 Cliente:</strong><br>
-        ${pedido.nombre}
-      </div>
-
-      <div class="dato">
-        <strong>📍 Dirección:</strong><br>
-        ${pedido.direccion}
-      </div>
-
-      <div class="dato">
-        <strong>📞 Teléfono:</strong><br>
-        ${pedido.telefono}
-      </div>
-
-      <div class="dato">
-        <strong>📦 Tipo:</strong><br>
-        ${pedido.tipo}
-      </div>
-
-      <div class="dato">
-        <strong>📝 Pedido:</strong><br>
-        ${pedido.descripcion || "Sin descripción"}
-      </div>
-
-      <div class="estado">
-        Estado actual: ${estado}
-      </div>
-
-
-      <div class="pasos">
-
-        <div id="paso1" class="paso">
-          📋 Pedido realizado
-        </div>
-
-        <div id="paso2" class="paso">
-          📥 Pedido recibido
-        </div>
-
-        <div id="paso3" class="paso">
-          👨‍🍳 En preparación
-        </div>
-
-        <div id="paso4" class="paso">
-          🚚 En camino
-        </div>
-
-        <div id="paso5" class="paso">
-          📍 Entregado
-        </div>
-
-        <div id="paso6" class="paso">
-          ✅ Entrega completada
-        </div>
-
-      </div>
-
-    </div>
-
-  `;
-
-
-  actualizarPasos(estado);
-
-}
-
-
-function actualizarPasos(estado) {
-
-  const pasos = [
-
-    "paso1",
-    "paso2",
-    "paso3",
-    "paso4",
-    "paso5",
-    "paso6"
-
-  ];
-
-
-  pasos.forEach(function(id) {
-
-    document.getElementById(id)
-      .classList.remove("activo");
-
-    document.getElementById(id)
-      .classList.remove("completado");
-
-  });
-
-
-  let numero = 1;
-
-
-  if (estado === "Pedido recibido") {
-    numero = 2;
-  }
-
-  else if (estado === "En preparación") {
-    numero = 3;
-  }
-
-  else if (estado === "En camino") {
-    numero = 4;
-  }
-
-  else if (estado === "Entregado") {
-    numero = 5;
-  }
-
-  else if (estado === "Entrega completada") {
-    numero = 6;
-  }
-
-
-  for (let i = 1; i <= 6; i++) {
-
-    const elemento =
-      document.getElementById("paso" + i);
-
-    if (!elemento) continue;
-
-
-    if (i < numero) {
-
-      elemento.classList.add("completado");
-
-    }
-
-    else if (i === numero) {
-
-      elemento.classList.add("activo");
-
-    }
-
-  }
-
-}
-
+/* ==========================================
+   CARGAR PEDIDO
+========================================== */
 
 function cargarPedido() {
 
@@ -468,35 +311,442 @@ function cargarPedido() {
     localStorage.getItem("ultimoPedido");
 
 
+  const contenedor =
+    document.getElementById("pedidos");
+
+
   if (!datos) {
+
+    contenedor.innerHTML = `
+
+      <div class="sin-pedido">
+
+        📭 No hay pedidos registrados todavía.
+
+      </div>
+
+    `;
+
     return;
+
   }
 
 
-  const pedido = JSON.parse(datos);
+  let pedido;
 
-  mostrarPedido(pedido);
+
+  try {
+
+    pedido = JSON.parse(datos);
+
+  } catch (error) {
+
+    contenedor.innerHTML = `
+
+      <div class="sin-pedido">
+
+        ❌ No se pudo leer el pedido.
+
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+
+  /* Evitamos undefined */
+
+  const nombre =
+    pedido.nombre || "No especificado";
+
+  const direccion =
+    pedido.direccion || "No especificada";
+
+  const telefono =
+    pedido.telefono || "No especificado";
+
+  const tipo =
+    pedido.tipo || "No especificado";
+
+  const descripcion =
+    pedido.descripcion || "Sin descripción";
+
+  const estado =
+    pedido.estado || "Pendiente";
+
+
+  contenedor.innerHTML = `
+
+    <div class="pedido">
+
+      <div class="dato">
+
+        <strong>👤 Cliente:</strong><br>
+
+        ${nombre}
+
+      </div>
+
+
+      <div class="dato">
+
+        <strong>📍 Dirección:</strong><br>
+
+        ${direccion}
+
+      </div>
+
+
+      <div class="dato">
+
+        <strong>📞 Teléfono:</strong><br>
+
+        ${telefono}
+
+      </div>
+
+
+      <div class="dato">
+
+        <strong>📦 Tipo de pedido:</strong><br>
+
+        ${tipo}
+
+      </div>
+
+
+      <div class="dato">
+
+        <strong>📝 Descripción:</strong><br>
+
+        ${descripcion}
+
+      </div>
+
+
+      <div class="estado-actual">
+
+        Estado actual:
+
+        <br><br>
+
+        ${obtenerIcono(estado)}
+
+        ${estado}
+
+      </div>
+
+
+      <h3 class="titulo-acciones">
+
+        ⚙️ Actualizar estado del pedido
+
+      </h3>
+
+
+      <div class="botones">
+
+
+        <button
+          class="boton-estado recibido"
+          onclick="cambiarEstado('Pedido recibido')">
+
+          📥 Pedido recibido
+
+        </button>
+
+
+        <button
+          class="boton-estado preparacion"
+          onclick="cambiarEstado('En preparación')">
+
+          👨‍🍳 En preparación
+
+        </button>
+
+
+        <button
+          class="boton-estado camino"
+          onclick="cambiarEstado('En camino')">
+
+          🚚 En camino
+
+        </button>
+
+
+        <button
+          class="boton-estado entregado"
+          onclick="cambiarEstado('Entregado')">
+
+          📍 Entregado
+
+        </button>
+
+
+        <button
+          class="boton-estado completado"
+          onclick="cambiarEstado('Entrega completada')">
+
+          ✅ Entrega completada
+
+        </button>
+
+
+      </div>
+
+
+      <div
+        id="mensaje"
+        class="mensaje">
+
+      </div>
+
+
+      ${
+        mostrarHistorial(pedido)
+      }
+
+
+    </div>
+
+  `;
 
 }
 
 
-function revisarCambios() {
+/* ==========================================
+   CAMBIAR ESTADO
+========================================== */
+
+function cambiarEstado(nuevoEstado) {
 
   const datos =
     localStorage.getItem("ultimoPedido");
 
 
   if (!datos) {
+
+    alert("No hay ningún pedido registrado.");
+
     return;
+
   }
 
 
-  const pedido = JSON.parse(datos);
+  let pedido;
 
-  mostrarPedido(pedido);
+
+  try {
+
+    pedido = JSON.parse(datos);
+
+  } catch (error) {
+
+    alert("No se pudo leer el pedido.");
+
+    return;
+
+  }
+
+
+  /* Crear historial si no existe */
+
+  if (!Array.isArray(pedido.historial)) {
+
+    pedido.historial = [];
+
+  }
+
+
+  /* Guardar cambio */
+
+  pedido.historial.push({
+
+    estado: nuevoEstado,
+
+    fecha: new Date().toLocaleString("es-ES")
+
+  });
+
+
+  pedido.estado = nuevoEstado;
+
+
+  /* Guardar pedido */
+
+  localStorage.setItem(
+    "ultimoPedido",
+    JSON.stringify(pedido)
+  );
+
+
+  /* Volver a mostrar */
+
+  cargarPedido();
+
+
+  /* Mensaje */
+
+  setTimeout(function() {
+
+    const mensaje =
+      document.getElementById("mensaje");
+
+    if (mensaje) {
+
+      mensaje.className =
+        "mensaje exito";
+
+      mensaje.innerText =
+        "✅ Estado actualizado: " + nuevoEstado;
+
+    }
+
+  }, 100);
 
 }
 
+
+/* ==========================================
+   ICONOS DE ESTADO
+========================================== */
+
+function obtenerIcono(estado) {
+
+  if (estado === "Pendiente") {
+
+    return "⏳";
+
+  }
+
+  if (estado === "Pedido recibido") {
+
+    return "📥";
+
+  }
+
+  if (estado === "En preparación") {
+
+    return "👨‍🍳";
+
+  }
+
+  if (estado === "En camino") {
+
+    return "🚚";
+
+  }
+
+  if (estado === "Entregado") {
+
+    return "📍";
+
+  }
+
+  if (estado === "Entrega completada") {
+
+    return "✅";
+
+  }
+
+  return "📦";
+
+}
+
+
+/* ==========================================
+   HISTORIAL
+========================================== */
+
+function mostrarHistorial(pedido) {
+
+  if (
+    !pedido.historial ||
+    pedido.historial.length === 0
+  ) {
+
+    return "";
+
+  }
+
+
+  let html = `
+
+    <div class="historial">
+
+      <h3>
+
+        📋 Historial del pedido
+
+      </h3>
+
+  `;
+
+
+  pedido.historial.forEach(function(item) {
+
+    html += `
+
+      <div class="historial-item">
+
+        ${obtenerIcono(item.estado)}
+
+        <strong>
+
+          ${item.estado}
+
+        </strong>
+
+        <br>
+
+        <small>
+
+          ${item.fecha || ""}
+
+        </small>
+
+      </div>
+
+    `;
+
+  });
+
+
+  html += `
+
+    </div>
+
+  `;
+
+
+  return html;
+
+}
+
+
+/* ==========================================
+   ACTUALIZACIÓN AUTOMÁTICA
+========================================== */
+
+setInterval(function() {
+
+  cargarPedido();
+
+}, 2000);
+
+
+/* ==========================================
+   INICIAR
+========================================== */
+
+cargarPedido();
+
+
+/* ==========================================
+   SALIR
+========================================== */
 
 function salir() {
 
@@ -505,19 +755,8 @@ function salir() {
 
 }
 
-
-cargarPedido();
-
-
-/*
-  Revisa periódicamente si la empresa
-  cambió el estado del pedido.
-*/
-
-setInterval(revisarCambios, 2000);
-
-
 </script>
 
 </body>
+
 </html>
