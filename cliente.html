@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recibe Expres - Cliente</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eff6ff;
+      padding: 25px;
+    }
+
+    .contenedor {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .encabezado {
+      background: #2563eb;
+      color: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    .tarjeta {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,.1);
+    }
+
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .salir {
+      background: #dc2626;
+    }
+
+    .salir:hover {
+      background: #b91c1c;
+    }
+
+    #mensaje {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #16a34a;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <div class="encabezado">
+    <h1>👤 Área del Cliente</h1>
+    <p>Bienvenido a Recibe Expres</p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>📦 Realizar un pedido</h2>
+
+    <input
+      type="text"
+      id="nombre"
+      placeholder="Nombre completo">
+
+    <input
+      type="text"
+      id="direccion"
+      placeholder="Dirección de entrega">
+
+    <input
+      type="text"
+      id="telefono"
+      placeholder="Teléfono">
+
+    <select id="tipo">
+      <option value="">Selecciona el tipo de pedido</option>
+      <option value="Comida">Comida</option>
+      <option value="Paquete">Paquete</option>
+      <option value="Documentos">Documentos</option>
+      <option value="Otro">Otro</option>
+    </select>
+
+    <textarea
+      id="descripcion"
+      placeholder="Descripción del pedido"></textarea>
+
+    <button onclick="hacerPedido()">
+      🚚 Solicitar entrega
+    </button>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>📋 Mis pedidos</h2>
+    <p id="pedidos">Todavía no tienes pedidos.</p>
+  </div>
+
+  <button class="salir" onclick="salir()">
+    Cerrar sesión
+  </button>
+
+</div>
+
+<script>
+
+function hacerPedido() {
+
+  const nombre = document.getElementById("nombre").value;
+  const direccion = document.getElementById("direccion").value;
+  const telefono = document.getElementById("telefono").value;
+  const tipo = document.getElementById("tipo").value;
+  const descripcion = document.getElementById("descripcion").value;
+
+  if (!nombre || !direccion || !telefono || !tipo) {
+    document.getElementById("mensaje").style.color = "#dc2626";
+    document.getElementById("mensaje").innerText =
+      "Por favor completa todos los campos.";
+    return;
+  }
+
+  const pedido = {
+    nombre: nombre,
+    direccion: direccion,
+    telefono: telefono,
+    tipo: tipo,
+    descripcion: descripcion,
+    estado: "Pendiente"
+  };
+
+  localStorage.setItem(
+    "ultimoPedido",
+    JSON.stringify(pedido)
+  );
+
+  document.getElementById("mensaje").style.color = "#16a34a";
+  document.getElementById("mensaje").innerText =
+    "✅ Pedido registrado correctamente.";
+
+  document.getElementById("pedidos").innerText =
+    "Pedido: " + tipo + " — Estado: Pendiente";
+}
+
+function salir() {
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
